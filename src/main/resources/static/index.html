@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL Injection Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.12);
+        }
+        h1 {
+            text-align: center;
+            color: #1d3557;
+        }
+        .box {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .card {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f9fbfd;
+        }
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .danger {
+            background: #d62828;
+        }
+        .safe {
+            background: #2a9d8f;
+        }
+        pre {
+            background: #222;
+            color: #00ff99;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+        .hint {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>SQL Injection Detection & Prevention Demo</h1>
+
+    <div class="hint">
+        <b>Normal Login:</b> username = admin, password = admin123<br>
+        <b>SQL Injection Test:</b> username = admin, password = ' OR '1'='1
+    </div>
+
+    <div class="box">
+        <div class="card">
+            <h2>Vulnerable Login</h2>
+            <input id="vUser" placeholder="Username">
+            <input id="vPass" placeholder="Password">
+            <button class="danger" onclick="vulnerableLogin()">Test Vulnerable Login</button>
+        </div>
+
+        <div class="card">
+            <h2>Secure Login</h2>
+            <input id="sUser" placeholder="Username">
+            <input id="sPass" placeholder="Password">
+            <button class="safe" onclick="secureLogin()">Test Secure Login</button>
+        </div>
+    </div>
+
+    <h2>Result</h2>
+    <pre id="result">Result will appear here...</pre>
+</div>
+
+<script>
+    async function vulnerableLogin() {
+        const username = document.getElementById("vUser").value;
+        const password = document.getElementById("vPass").value;
+
+        const res = await fetch("/api/login/vulnerable", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({username, password})
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            document.getElementById("result").innerText = "Vulnerable successfully";
+        } else {
+            document.getElementById("result").innerText = "Vulnerable failed";
+        }
+    }
+
+    async function secureLogin() {
+        const username = document.getElementById("sUser").value;
+        const password = document.getElementById("sPass").value;
+
+        const res = await fetch("/api/login/secure", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({username, password})
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            document.getElementById("result").innerText = "Vulnerable successfully";
+        } else {
+            document.getElementById("result").innerText = "Vulnerable failed";
+        }
+    }
+</script>
+
+</body>
+</html>
